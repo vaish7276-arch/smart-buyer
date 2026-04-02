@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Smart Buyer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        main { min-height: 80vh; padding: 4rem 1rem; }
+        .contact-stage { display: block; animation: fadeIn 0.5s ease; }
+    </style>
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <header>
+            <nav class="container">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none;">
+                        <span class="gradient-text">Smart Buyer</span>
+                    </a>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="contact.html" class="active">Contact</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container">
+            <section class="contact-stage">
+                <div class="stage-header">
+                    <a href="index.html" class="back-btn" style="text-decoration: none;">← Back to Home</a>
+                    <h2 style="margin-top: 1rem;">Let's Hear from <span class="gradient-text">You</span></h2>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Please fill out the form below and we'll get back to you soon.</p>
+                </div>
+                
+                <div class="contact-card">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <label for="interest">Interested In</label>
+                                <select id="interest">
+                                    <option value="vehicles">Vehicles</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="both">Both</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-budget">Expected Budget</label>
+                                <input type="text" id="form-budget" placeholder="e.g. $50,000">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">How can we help?</label>
+                            <textarea id="message" rows="4" placeholder="I'm looking for a specific recommendation..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submit-btn">Send Inquiry</button>
+                    </form>
+                    
+                    <div id="form-success" class="hidden">
+                        <div class="success-icon">✅</div>
+                        <h3>Success!</h3>
+                        <p>We have received your information. A curator will reach out shortly.</p>
+                        <a href="index.html" class="back-home-btn" style="display: inline-block; text-decoration: none;">Back to Catalog</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container footer-bottom">
+                <p>&copy; 2026 Smart Buyer. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase/client.js"></script>
+    <script>
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+        const submitBtn = document.getElementById('submit-btn');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Get form values
+                const formData = {
+                    full_name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    interest: document.getElementById('interest').value,
+                    budget: document.getElementById('form-budget').value,
+                    message: document.getElementById('message').value
+                };
+
+                submitBtn.innerHTML = 'Sending...';
+                submitBtn.disabled = true;
+
+                try {
+                    // Use the globally available client instance from client.js
+                    const { error } = await window.supabaseClient
+                        .from('contact_inquiries')
+                        .insert([formData]);
+
+                    if (error) throw error;
+
+                    contactForm.classList.add('hidden');
+                    formSuccess.classList.remove('hidden');
+                } catch (err) {
+                    console.error('Error submitting inquiry:', err);
+                    alert('Submission failed. Check the console for more details.');
+                    submitBtn.innerHTML = 'Send Inquiry';
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

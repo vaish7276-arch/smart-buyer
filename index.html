@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Buyer | Shop Smart, Shop Fast</title>
+    <meta name="description" content="Find the perfect vehicle or electronic item with our expert recommendation tool. Tailored to your needs and budget.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <header>
+            <nav class="container">
+                <div class="logo">
+                    <span class="gradient-text">Smart Buyer</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container">
+            <!-- Stage 1: Hero & Category Selection -->
+            <section id="hero" class="active-stage">
+                <div class="hero-content" style="max-width: 900px;">
+                    <div class="badge">Trusted by 10k+ Users</div>
+                    <h1>Upgrade Your <span class="gradient-text">Lifestyle</span> with Precision</h1>
+                    <p>We analyze thousands of data points to suggest the perfect vehicle or electronic device tailored specifically to your budget and needs.</p>
+                    
+                    <div class="hero-visual" style="margin: 3rem auto; border-radius: 20px; overflow: hidden; position: relative; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.1); max-height: 380px;">
+                        <!-- Using the locally generated Porsche Taycan Image -->
+                        <img src="assets/v3.png" alt="Premium Experience" style="width: 100%; height: 380px; object-fit: cover; object-position: center 60%; display: block; border-radius: 20px;">
+                    </div>
+
+                    <div class="selection-box">
+                        <button class="choice-btn" data-category="vehicles">
+                            <div class="icon">🏎️</div>
+                            <span>Smart Vehicles</span>
+                            <small>Cars, SUVs, & EVs</small>
+                        </button>
+                        <button class="choice-btn" data-category="electronics">
+                            <div class="icon">🔌</div>
+                            <span>Next-Gen Tech</span>
+                            <small>Laptops, Phones, & Gear</small>
+                        </button>
+                    </div>
+
+                    <div class="stats-bar">
+                        <div class="stat">
+                            <span class="stat-num">500+</span>
+                            <span class="stat-label">Products</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num">24/7</span>
+                            <span class="stat-label">AI Analysis</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-label">Unbiased</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trust-sections">
+                    <h3>Why Choose Our Smart Guide?</h3>
+                    <div class="trust-grid">
+                        <div class="trust-item">
+                            <div class="trust-icon">🎯</div>
+                            <h4>Precision Filtering</h4>
+                            <p>Our algorithms match your exact budget to top-rated items.</p>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-icon">⚡</div>
+                            <h4>Instant Results</h4>
+                            <p>No more hours of research. Get curated lists in seconds.</p>
+                        </div>
+                        <div class="trust-item">
+                            <div class="trust-icon">🛡️</div>
+                            <h4>Verified Quality</h4>
+                            <p>We only suggest items with proven reliability and ratings.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stage 2: Budget Setting -->
+            <section id="budget-stage">
+                <div class="stage-header">
+                    <button class="back-btn">← Back to Categories</button>
+                    <h2>Fine-tune your <span class="gradient-text">Investment</span></h2>
+                </div>
+                <div class="budget-options" id="budget-container">
+                    <!-- Javascript will populate this based on category -->
+                </div>
+            </section>
+
+            <!-- Stage 3: Results Display -->
+            <section id="results-stage">
+                <div class="stage-header">
+                    <button class="back-btn">← Back to Budget</button>
+                    <h2>Expert <span class="gradient-text">Recommendations</span></h2>
+                </div>
+                <div id="results-grid" class="results-grid">
+                    <!-- Recommendation cards will appear here -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo"><span class="gradient-text">Smart Buyer</span></div>
+                        <p>Your one-stop guide for premium products. Built with passion and precision.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="#">Product Roadmap</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Smart Buyer. All rights reserved. Designed for Excellence.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Detail Modal -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <button class="close-modal">&times;</button>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
